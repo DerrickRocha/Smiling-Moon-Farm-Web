@@ -1,6 +1,6 @@
 @font-face {
     font-family: 'Shadows Into Light';
-    src: url('ShadowsIntoLight-Regular.ttf') format('truetype');
+    src: url('../ShadowsIntoLight-Regular.ttf') format('truetype');
 }
 * {
     font-family: 'Shadows Into Light', sans-serif;

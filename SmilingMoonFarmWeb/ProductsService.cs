@@ -6,25 +6,41 @@ namespace SmilingMoonFarmWeb;
 
 public interface IProductsService
 {
-    public Task<List<Product>> GetFeaturedProducts();
+    public Task<List<FeaturedProduct>> GetFeaturedProducts();
 }
-public class ProductsService(IProductsApi api): IProductsService
+
+public class ProductsService(IProductsApi api) : IProductsService
 {
-    public async Task<List<Product>> GetFeaturedProducts()
+    public async Task<List<FeaturedProduct>> GetFeaturedProducts()
     {
-        var apiProducts = api.GetProducts();
-        return ToProducts(apiProducts);
+        try
+        {
+            var apiProducts = await api.GetProducts(1, 3);
+            return ToFeaturedProducts(apiProducts.Products);
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            return [];
+        }
     }
-    
-    private List<Product> ToProducts(List<NetworkProduct> networkProducts)
+
+    private List<FeaturedProduct> ToFeaturedProducts(List<NetworkProduct> networkProducts)
     {
-        var products = new List<Product>();
+        var products = new List<FeaturedProduct>();
         foreach (var networkProduct in networkProducts)
         {
-            var images = networkProduct.ProductImages.Select(i => new Image(i.Url)).ToList();
-            products.Add(new Product(Images:images, Price: networkProduct.BasePriceCents, Name: networkProduct.Name));
+            var imageUrl = networkProduct.ProductImages.Any() ? networkProduct.ProductImages.First().Url : "";
+            products.Add(
+                new FeaturedProduct(
+                    networkProduct.Id,
+                    networkProduct.Name,
+                    imageUrl,
+                    networkProduct.BasePriceCents
+                )
+            );
         }
-        
+
         return products;
     }
 }

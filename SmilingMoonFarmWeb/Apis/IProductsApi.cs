@@ -4,34 +4,19 @@ namespace SmilingMoonFarmWeb.Apis;
 
 public interface IProductsApi
 {
-    public List<NetworkProduct> GetProducts();
+    public Task<NetworkProducts> GetProducts(int pageCount, int pageSize);
 }
 
-public class ProductsApi : IProductsApi
+public class ProductsApi(IHttpClientFactory factory) : IProductsApi
 {
     
-    public List<NetworkProduct> GetProducts()
+    public async Task<NetworkProducts> GetProducts(int pageCount, int pageSize)
     {
-        var p1 = new NetworkProduct()
-        {
-            Name = "test"
-        };
-        
-        var p2 = new NetworkProduct()
-        {
-            Name = "test"
-        };
-        
-        var p3 = new NetworkProduct()
-        {
-            Name = "test"
-        };
-        var products = new List<NetworkProduct>
-        {
-            p1,
-            p2,
-            p3
-        };
-        return products;
+        var client = factory.CreateClient("AswApiClient");
+        var response = await client.GetAsync($"websiteproducts/featured");
+        response.EnsureSuccessStatusCode();
+        var networkProducts = await response.Content.ReadFromJsonAsync<NetworkProducts>();
+        return networkProducts ?? throw new Exception("NetworkProducts null");
     }
+    
 }
