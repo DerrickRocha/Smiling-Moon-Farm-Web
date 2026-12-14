@@ -16,7 +16,7 @@ public class ProductsService(IProductsApi api) : IProductsService
         try
         {
             var apiProducts = await api.GetProducts(1, 3);
-            return ToFeaturedProducts(apiProducts.Products);
+            return ToFeaturedProducts(apiProducts.Items ?? []);
         }
         catch (Exception e)
         {
