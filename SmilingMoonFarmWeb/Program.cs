@@ -6,6 +6,14 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+builder.Services.AddHttpClient(
+    "AswApiClient",
+    client =>
+    {
+        client.BaseAddress = new Uri("http://localhost:5100/");
+        client.DefaultRequestHeaders.Add("X-Tenant-Id", "2");
+    }
+);
 builder.Services.AddSingleton<IProductsApi, ProductsApi>();
 builder.Services.AddScoped<IProductsService, ProductsService>();
 
@@ -19,6 +27,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+app.UseStaticFiles();
 app.UseHttpsRedirection();
 app.UseRouting();
 

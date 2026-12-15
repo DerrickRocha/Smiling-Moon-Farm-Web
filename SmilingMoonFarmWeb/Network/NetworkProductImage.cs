@@ -1,3 +1,4 @@
 namespace SmilingMoonFarmWeb.Network;
 
-public record NetworkProductImage(string Url);
+[Serializable]
+public record NetworkProductImage(string ImageUrl);

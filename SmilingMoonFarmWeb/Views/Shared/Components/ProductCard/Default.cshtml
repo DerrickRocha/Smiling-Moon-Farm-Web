@@ -1,0 +1,17 @@
+@model SmilingMoonFarmWeb.Entities.FeaturedProduct
+<div class="product-card">
+    <div class="card-image-wrapper">
+        @{
+            var imageUrl = Model.ImageUrl;
+            if (string.IsNullOrEmpty(imageUrl))
+            {
+                imageUrl = "prod_no_image_padded.png";
+            }
+            var priceCents = Model.PriceCents;
+        }
+        <img class="card-image" src="@imageUrl" alt="@imageUrl"/>
+    </div>
+
+    <div class="card-name">@Model.Name</div>
+    <div class="card-price">From $@(priceCents / 100)</div>
+</div>

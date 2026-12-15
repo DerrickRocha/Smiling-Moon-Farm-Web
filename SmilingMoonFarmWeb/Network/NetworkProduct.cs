@@ -1,5 +1,7 @@
 namespace SmilingMoonFarmWeb.Network;
 
+
+[Serializable]
 public class NetworkProduct
 {
     public int Id { get; set; }
