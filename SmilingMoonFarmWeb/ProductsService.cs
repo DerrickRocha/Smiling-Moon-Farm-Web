@@ -30,7 +30,7 @@ public class ProductsService(IProductsApi api) : IProductsService
         var products = new List<FeaturedProduct>();
         foreach (var networkProduct in networkProducts)
         {
-            var imageUrl = networkProduct.ProductImages.Any() ? networkProduct.ProductImages.First().Url : "";
+            var imageUrl = networkProduct.ProductImages.Any() ? networkProduct.ProductImages.First().ImageUrl : "";
             products.Add(
                 new FeaturedProduct(
                     networkProduct.Id,

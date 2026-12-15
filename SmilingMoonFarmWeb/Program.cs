@@ -10,7 +10,7 @@ builder.Services.AddHttpClient(
     "AswApiClient",
     client =>
     {
-        client.BaseAddress = new Uri("https://api-development.agilesouthwest.com/");
+        client.BaseAddress = new Uri("http://localhost:5100/");
         client.DefaultRequestHeaders.Add("X-Tenant-Id", "2");
     }
 );
