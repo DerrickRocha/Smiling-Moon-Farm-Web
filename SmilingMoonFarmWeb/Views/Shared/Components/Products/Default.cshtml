@@ -1,0 +1,8 @@
+@model SmilingMoonFarmWeb.Models.ProductPage
+
+<div class="products-container">
+    @foreach (var product in Model.Products)
+    {
+        @await Component.InvokeAsync("ProductCard", new { product })
+    }
+</div>
