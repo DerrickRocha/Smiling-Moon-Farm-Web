@@ -1,13 +1,14 @@
 using SmilingMoonFarmWeb.Apis;
 using SmilingMoonFarmWeb.Entities;
 using SmilingMoonFarmWeb.Network;
+using SmilingMoonFarmWeb.Models;
 
 namespace SmilingMoonFarmWeb;
 
 public interface IProductsService
 {
     public Task<List<FeaturedProduct>> GetFeaturedProducts();
-    Task<List<Product>> GetProducts(int page, int pageSize);
+    Task<ProductPage> GetProducts(int page, int pageSize);
 }
 
 public class ProductsService(IProductsApi api) : IProductsService
@@ -16,7 +17,7 @@ public class ProductsService(IProductsApi api) : IProductsService
     {
         try
         {
-            var apiProducts = await api.GetProducts(1, 3);
+            var apiProducts = await api.GetFeaturedProducts();
             return ToFeaturedProducts(apiProducts.Items ?? []);
         }
         catch (Exception e)
@@ -26,18 +27,10 @@ public class ProductsService(IProductsApi api) : IProductsService
         }
     }
 
-    public async Task<List<Product>> GetProducts(int page, int pageSize)
+    public async Task<ProductPage> GetProducts(int page, int pageSize)
     {
-        try
-        {
-            var apiProducts = await api.GetProducts(1, 3);
-            return ToProducts(apiProducts.Items ?? []);
-        }
-        catch (Exception e)
-        {
-            Console.WriteLine(e);
-            return [];
-        }
+        var apiProducts = await api.GetProducts(page, pageSize);
+        return new ProductPage(ToProducts(apiProducts.Items ?? []), page, pageSize, apiProducts.TotalCount);
     }
 
     private List<Product> ToProducts(List<NetworkProduct> networkProducts)
