@@ -1,8 +1,8 @@
 @model List<SmilingMoonFarmWeb.Entities.FeaturedProduct>
 
-<div class="products-container">
+<div class="featured-products-container">
     @foreach (var product in Model)
     {
-        @await Component.InvokeAsync("ProductCard", new { product })
+        @await Component.InvokeAsync("FeaturedProductCard", new { product })
     }
 </div>

@@ -1,0 +1,36 @@
+@model SmilingMoonFarmWeb.Models.ProductPage
+@{
+    Layout = "_Layout";
+}
+
+<!DOCTYPE html>
+<head>
+    <title>Smiling Moon Farm</title>
+    <link href="~/css/shop.css" rel="stylesheet"/>
+
+</head>
+<body>
+<div class="shop-content">
+    <div class="shop-introduction">
+        <h1>Shop</h1>
+        <h2>Shop Unique Cannabis Seeds</h2>
+        <p>Explore Smiling Moon Farm’s wide selection of premium cannabis seeds. From auto-flowering strains to rare
+            hybrids, our seeds are expertly cultivated for superior growth, potency, and flavor. Find the perfect strain
+            to elevate your growing experience.</p>
+    </div>
+    <div class="vertical-spacing-small"></div>
+    <div class="shop-items">
+        <div class="products-container" id="shop-products"
+             data-products-url="@Url.Action("Products", "Shop")" data-page-size="@Model.PageSize">
+            @await Html.PartialAsync("_ProductCards", Model)
+        </div>
+        @if (Model.HasMore)
+        {
+            <a id="shop-load-more" href="@Url.Action("Index", "Shop", new { page = Model.Page + 1, pageSize = Model.PageSize })"
+               data-next-page="@(Model.Page + 1)">Load more products</a>
+        }
+        <p id="shop-loading-status" role="status" aria-live="polite"></p>
+    </div>
+</div>
+<script src="~/js/shop.js" defer></script>
+</body>

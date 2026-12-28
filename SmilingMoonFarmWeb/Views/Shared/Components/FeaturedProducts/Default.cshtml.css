@@ -1,4 +1,4 @@
-.products-container {
+.featured-products-container {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     gap: 3rem;
@@ -7,13 +7,13 @@
 }
 
 @media (max-width: 1080px) {
-    .products-container {
+    .featured-products-container {
         grid-template-columns: 1fr 1fr;
     }
 }
 
 @media (max-width: 800px) {
-    .products-container {
+    .featured-products-container {
         grid-template-columns: 1fr;
     }
 }
