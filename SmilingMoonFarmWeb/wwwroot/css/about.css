@@ -1,0 +1,44 @@
+.about-content {
+    display: flex;
+    flex-direction: column;
+    padding-left: 120px;
+    padding-right: 120px;
+    color: white;
+    align-items: center;
+    font-size: 26px;
+    text-align: center;
+
+    @media (max-width: 800px) {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+    .about-cards {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+
+        .about-card {
+            width: fit-content;
+        }
+    }
+    .home-social {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: white;
+    }
+
+    .social-icon {
+        border: none !important;
+        outline: none !important;
+        text-decoration: none !important;
+        box-shadow: none !important;
+        color: white !important;
+    }
+}
