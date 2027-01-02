@@ -3,6 +3,13 @@ using SmilingMoonFarmWeb.Apis;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.Configure<RecaptchaSettings>(settings =>
+    {
+        settings.SecretKey = "6LeUlSMsAAAAAP3Z0WBHfJd2MJ7siI3pdpXaFRTj";
+        settings.SiteKey = "6LeUlSMsAAAAAOZHNyIOE4yq-vigI1rn8f_y8jBM";
+    }
+);
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
